@@ -14,3 +14,22 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Performs Wi-Fi security checks and returns a risk assessment
+ * @summary Run a network security scan
+ */
+export const RunScanResponse = zod.object({
+  score: zod.number().describe("Security score 0-100 (100 = perfect)"),
+  classification: zod.enum(["safe", "moderate", "high_risk"]),
+  checks: zod.array(
+    zod.object({
+      name: zod.string(),
+      status: zod.enum(["safe", "warning", "danger", "unknown"]),
+      detail: zod.string(),
+      score: zod.number(),
+    }),
+  ),
+  recommendations: zod.array(zod.string()),
+  scannedAt: zod.date(),
+});

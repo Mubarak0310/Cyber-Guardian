@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: security
+    description: Security scan operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /scan:
+    post:
+      operationId: runScan
+      tags: [security]
+      summary: Run a network security scan
+      description: Performs Wi-Fi security checks and returns a risk assessment
+      responses:
+        "200":
+          description: Scan results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScanResult"
+        "500":
+          description: Scan error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScanError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +54,56 @@ components:
           type: string
       required:
         - status
-
+    ScanCheck:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [safe, warning, danger, unknown]
+        detail:
+          type: string
+        score:
+          type: number
+      required:
+        - name
+        - status
+        - detail
+        - score
+    ScanResult:
+      type: object
+      properties:
+        score:
+          type: number
+          description: Security score 0-100 (100 = perfect)
+        classification:
+          type: string
+          enum: [safe, moderate, high_risk]
+        checks:
+          type: array
+          items:
+            $ref: "#/components/schemas/ScanCheck"
+        recommendations:
+          type: array
+          items:
+            type: string
+        scannedAt:
+          type: string
+          format: date-time
+      required:
+        - score
+        - classification
+        - checks
+        - recommendations
+        - scannedAt
+    ScanError:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+      required:
+        - error
+        - detail

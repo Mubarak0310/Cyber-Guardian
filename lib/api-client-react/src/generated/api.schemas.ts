@@ -8,3 +8,43 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type ScanCheckStatus =
+  (typeof ScanCheckStatus)[keyof typeof ScanCheckStatus];
+
+export const ScanCheckStatus = {
+  safe: "safe",
+  warning: "warning",
+  danger: "danger",
+  unknown: "unknown",
+} as const;
+
+export interface ScanCheck {
+  name: string;
+  status: ScanCheckStatus;
+  detail: string;
+  score: number;
+}
+
+export type ScanResultClassification =
+  (typeof ScanResultClassification)[keyof typeof ScanResultClassification];
+
+export const ScanResultClassification = {
+  safe: "safe",
+  moderate: "moderate",
+  high_risk: "high_risk",
+} as const;
+
+export interface ScanResult {
+  /** Security score 0-100 (100 = perfect) */
+  score: number;
+  classification: ScanResultClassification;
+  checks: ScanCheck[];
+  recommendations: string[];
+  scannedAt: string;
+}
+
+export interface ScanError {
+  error: string;
+  detail: string;
+}

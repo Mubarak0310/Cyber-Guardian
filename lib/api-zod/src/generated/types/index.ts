@@ -7,3 +7,8 @@
  */
 
 export * from "./healthStatus";
+export * from "./scanCheck";
+export * from "./scanCheckStatus";
+export * from "./scanError";
+export * from "./scanResult";
+export * from "./scanResultClassification";

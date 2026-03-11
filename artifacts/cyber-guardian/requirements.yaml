@@ -1,0 +1,12 @@
+packages:
+  "framer-motion": "For scanning animations and gauge filling effects"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+  "date-fns": "For human-readable timestamp formatting"
+  "lucide-react": "For beautiful vector icons"
+
+images: []
+
+notes:
+  - "The API schema exposes `useRunScan` which will be triggered to perform the analysis."
+  - "The UI heavily relies on a dark elevated aesthetic with specific layout components mapped to network scan heuristics."
